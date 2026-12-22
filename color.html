@@ -1,0 +1,318 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一筆日和 · 著色練習簿</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,93%);background:#faf7ee;color:#303e37;font:16px/1.65 "Microsoft JhengHei",sans-serif}header,nav,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid #cecfc1}strong,h1,h2{font-family:Georgia,"PMingLiU",serif}strong{font-size:23px;letter-spacing:2px}strong i{color:#db7139}button{font:inherit;background:transparent;border:1px solid #c5ccc0;border-radius:24px;padding:7px 16px;color:inherit;cursor:pointer}button:hover{border-color:#345a49}button[aria-pressed=true],.primary{color:#fff;background:#2c574a}button:disabled{opacity:.45}nav{margin:22px 0}nav button{flex:1}h1{font-size:clamp(30px,4vw,44px);margin:2px 0;line-height:1.25}h2{font-size:22px;margin:5px 0}p{margin:6px 0 14px}.k{color:#a54027;font:bold 14px Georgia;letter-spacing:2px}article{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.step,.page{border:1px solid #deded1;background:white;border-radius:18px;padding:14px;text-align:left}.step{display:block;width:100%;font-size:15px}.step[aria-pressed=true]{color:#284639;background:#fffdf7;box-shadow:inset 0 0 0 2px #527a64}.step b{display:block;font-size:17px}.step svg{width:100%;display:block}.page{padding:20px;align-self:start}.page svg{display:block;width:100%;touch-action:manipulation}.page [data-i]{cursor:crosshair}.page [data-i]:hover{stroke:#d45b37;stroke-width:3}.chip{display:inline-block;width:20px;height:20px;border:1px solid #0003;border-radius:50%;vertical-align:middle;margin-right:4px}.paint{padding:6px 9px;font-size:14px;border-radius:10px}.paint .chip{width:25px;height:25px}#palette{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.note{padding:16px;background:#f2e8d6;border-radius:15px;margin:10px 0}.tools{margin-top:12px}.tools button,.row button{font-size:14px;padding:6px 11px}footer{margin:10px 0 35px;font-size:14px}#paper{display:none}#hint{min-height:2em;color:#75462d;margin:8px 0}#result{font-size:14px}dialog{width:min(520px,94%);border:0;border-radius:20px;color:inherit}dialog::backdrop{background:#182b2890}dialog svg{width:100%}
+@media(max-width:800px){article{grid-template-columns:1fr}nav button{flex:1 1 42%;padding:6px}nav{gap:6px}.step{padding:9px;font-size:14px}.steps{gap:8px}.page{padding:12px}.paint{padding:5px 3px}strong{font-size:18px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{body{width:100%;background:white;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,nav,footer,button:not(.step),.page,dialog,#hint{display:none}article{display:block;margin:8px 0}.steps{grid-template-columns:repeat(4,1fr);gap:5px}.step{padding:5px;font-size:9pt;border:none;box-shadow:none!important}.step b{font-size:10pt}h1{font-size:20pt}.step svg{height:34mm}.chip{width:12px;height:12px}.note{padding:6px}#paper{display:block}#paper svg{height:93mm;display:block;width:100%}#codes{display:grid;grid-template-columns:repeat(3,1fr);font-size:10pt;gap:4px}}
+.showcase{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;background:#f0ece1;border:1px solid #e8e2d5;border-radius:22px;overflow:hidden;margin-top:20px}#cover svg{width:100%;max-height:350px;display:block}.lessonNote{padding:22px 8% 22px 4%}#brushLabel{font-size:21px}#brushAdvice{line-height:1.9;margin:12px 0 20px}.lessonNote button{margin:3px 0;background:#fff9}#grainBtn{background:#275346;color:white}dialog{width:min(740px,95%)}dialog svg{height:min(60vh,490px)}.step svg{margin-bottom:5px}.step{background:#fffef9}.step:hover{box-shadow:0 4px 15px #714b2217}.page svg{margin:12px auto}.page [data-i]:hover{stroke:#cb6a43;stroke-width:2.4px}#art svg{background:#fffefc;border-radius:12px}@media(max-width:700px){.showcase{grid-template-columns:1fr}.lessonNote{padding:14px 20px 18px}#cover svg{max-height:270px}#brushAdvice{margin:5px 0 12px}}@media print{.showcase{display:none}.step{background:white}.step svg{max-height:32mm}#paper svg{height:91mm}}#sheet{position:relative;aspect-ratio:18/13;isolation:isolate;overflow:hidden;border:1px solid #dddcd0;border-radius:12px;background:white;margin:14px 0}
+#sheet canvas,#art,#art svg{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0}
+#inkPad{touch-action:none;cursor:none}#activePad,#art,#cursor{pointer-events:none}#art{mix-blend-mode:multiply}
+#art svg{background:white}#cursor{position:absolute;transform:translate(-50%,-50%);border:1px solid;box-shadow:0 0 0 1px #fffa;border-radius:50%;display:none}
+.sliders,.sliders label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}.sliders{margin-top:10px;gap:12px}.sliders input{width:105px;accent-color:#2c574a}output{min-width:36px}#brushes{gap:6px}#brushes button{padding:6px 11px}#warning{color:#ae432c}.wide article{display:flex;flex-direction:column-reverse}.wide article>*{width:100%}.wide #sheet{max-width:min(100%,100vh);margin:12px auto}.wide #palette{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}#result{min-height:24px}
+@media print{.wide article{display:block}.wide .page{display:none}}
+nav button{white-space:nowrap;padding:7px 8px}.showcase{background:linear-gradient(125deg,#fff4dc,#f8ece6 68%,#f8f0dc)}.step{border-radius:22px}#cover{padding:10px} @media(max-width:800px){nav button{flex:1 1 28%}}@media print{.step{font-size:8.5pt}#paper svg{height:86mm}}a{color:inherit;text-decoration:none}a:hover{color:#a54c32}nav{font-size:15px;gap:11px}#mark{margin:14px 0 4px;background:#275346;color:white}@media(max-width:530px){header button{padding:5px 10px;font-size:14px}}</style>
+<header><a href="index.html"><strong><i>✳</i> 一筆日和</strong></a><div><button id="lang" onclick="english=!english;render()">English</button> <button class="primary" id="print" onclick="window.print()">列印本課</button></div></header>
+<nav id="tabs"></nav><div class="k" id="meta"></div><h1 id="title"></h1><p id="intro"></p>
+<div class="showcase"><div id="cover"></div><div class="lessonNote"><b id="brushLabel"></b><p id="brushAdvice"></p><button id="grainBtn" onclick="texture=!texture;render()"></button> <button id="big" onclick="study(3)"></button></div></div><article><section><div class="steps" id="steps"></div><div class="note" id="tip"></div></section>
+<section class="page"><div class="row"><h2 id="practice"></h2><button id="wide" onclick="document.body.classList.toggle('wide');panel();this.closest('.page').scrollIntoView()"></button><button id="blank" onclick="free=!free;draw()"></button></div><p id="hint"></p><div id="brushes" class="tools"></div>
+<div class="sliders"><label><span id="sizeText"></span> <input id="widthSlider" type="range" min="1" max="52" oninput="sizes[kind]=+this.value;el('sizeValue').textContent=this.value"><output id="sizeValue"></output></label><label><span id="opacityText"></span> <input id="alphaSlider" type="range" min="5" max="100" oninput="alphas[kind]=+this.value;el('opacityValue').textContent=this.value+'%'"><output id="opacityValue"></output></label></div>
+<div id="sheet"><canvas id="inkPad" width="1800" height="1300"></canvas><canvas id="activePad" width="1800" height="1300"></canvas><div id="art"></div><div id="cursor"></div></div><div id="palette"></div><div class="tools"><input type="color" id="custom" value="#cb673c" oninput="pick(this.value)"><button id="undo" onclick="back()"></button><button id="redo" onclick="forward()"></button><button id="reset" onclick="clearArt()"></button><button id="save" onclick="downloadArt()"></button></div><button id="mark" onclick="markDone()"></button><div id="warning" role="status"></div><div id="result" role="status"></div></section></article>
+<section id="paper"></section><footer id="foot"></footer><dialog id="zoom"><div id="large"></div><button class="primary" onclick="el('zoom').close()">OK</button></dialog>
+<script>
+const el=id=>document.getElementById(id),rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),T=s=>s.split('|')[+english]||s.split('|')[0];
+let english=false,u=0,step=0,free=false,paint='',counter=0,stage=0,live=false,notes='',P;
+const data=[
+['透光|Light','貓咪的窗邊花房|Kitty’s flower window','透明感來自看得見的背景。讓窗框與莖穿過瓶身，觀察它們進入水面後的變化。|See how the stems and window frame remain visible through the glass.','FBE2AE A0C8B4 F28C66 A3DEDF 438398 FFFFFF','奶杏 綠葉 珊瑚 水色 深青 紙白|Apricot Leaf Coral Aqua Teal White',
+['窗台與花|Window and blooms','用奶杏鋪窗台，花瓣用珊瑚色。瓶身先留白。|Color the sill apricot and the petals coral. Leave the vase white.','012'],
+['看得見的莖|Visible stems','水面以下鋪淺水色。沿莖的方向找出水裡的兩段綠色。|Fill the water with pale aqua. Follow the two green stems below the waterline.','31'],
+['瓶壁的厚度|Thick glass','只加深右側窄邊和瓶底，中間保留淺色。|Deepen the right rim and base. Keep the middle pale.','4'],
+['一道反光|A glint','左側保留一長一短的白光，別把整圈塗白。|Keep one long and one short white reflection on the left.','5'],
+'試把瓶中水改成淡紫，保留綠莖。退遠看，還看得出瓶子是透明的嗎？|Try lavender water and keep the stems green. Does the glass still look transparent?'],
+['遠近|Depth','小羊的晨霧茶園|Lambs at sunrise','遠山的顏色偏淡，近處的茶樹對比最強。只用三層山坡，把視線帶到遠方。|Build depth with pale distant hills and stronger contrast in the foreground.','FFE6BC F4AE65 B8D1C1 70AB85 296859 FFF6DC','晨杏 日橘 霧綠 茶綠 松綠 米白|Dawn Sun Mist Tea Pine Ivory',
+['先鋪晨光|Morning light','天空鋪淡杏，太陽用橘色。雲朵保留紙白。|Fill the sky with apricot and the sun with orange. Keep clouds white.','01'],
+['霧中的遠山|Misty ridge','最遠一排山用霧綠，先不畫葉子。|Use mist green for the far ridge. Skip leaf details here.','2'],
+['疊出坡度|Layer the slopes','中景用茶綠，前景壓深。讓兩條坡線往相反方向彎。|Use tea green in the middle and pine in front. Follow the opposing curves.','34'],
+['近處的嫩芽|New shoots','沿近處的坡線補幾組亮葉，越遠越小。|Add pale leaves along the front slope, smaller as they recede.','52'],
+'把三種綠換成三種紫，明暗順序不變。瞇眼看看哪一層最靠近你。|Use three violets in the same value order. Squint to check which hill comes forward.'],
+['圖案|Pattern','小兔的檸檬市集|Bunny’s lemon market','把一顆檸檬當作圖案的基本單位，交錯排列，練習節奏與留白。|Repeat a lemon in staggered rows. Notice the rhythm of the spaces between motifs.','FBEAD0 D78C61 F4C44C 42866D 9AC7A3 FFFFFF','帆布 陶土 檸黃 苔綠 嫩葉 純白|Canvas Clay Lemon Moss Mint White',
+['留出布面|Canvas base','帆布用米色，提把與底邊用陶土色。|Use cream for the canvas and clay for the handles and base.','01'],
+['錯位排列|Stagger motifs','第一排塗三顆，第二排移半格塗兩顆。|Color three lemons above and two offset by half a space below.','2'],
+['方向變化|Turn the leaves','葉片交替用深淺綠，讓圖案有變化。|Vary the leaves with two greens to break up the repeat.','34'],
+['收尾細節|Finish the edges','點出果皮的白光，沿袋口加短短的白縫線。|Add white glints to the fruit and short stitches along the hem.','5'],
+'切到自由線稿，把果實換成梨子或小花。先畫一個，再試試旋轉、重複、留空。|Use the open outline and replace the lemons with pears or flowers. Rotate, repeat and leave gaps.'],
+['光澤|Facets','晚安，月光小寶石|Goodnight, little gem','相鄰切面的明度差，讓寶石看起來有稜角。這次試著把最亮和最暗的顏色放在一起。|Facets stand out when neighbors differ in value. Put a bright face beside a dark one.','FAD981 FFA644 E36A31 963C38 674362 FFFFFF','蜜黃 琥珀 赤橘 棗紅 桑紫 白光|Honey Amber Ember Garnet Plum White',
+['找亮面|Light faces','桑紫鋪底，吊環和左上亮面用蜜黃。|Lay in a plum background. Use honey on the ring and upper left.','40'],
+['讓光穿過|Inner glow','中心與右上填琥珀色，左下留一小面亮黃。|Fill the center and upper right with amber. Keep a yellow face low on the left.','10'],
+['加深切面|Deep facets','右側相鄰兩面用赤橘和棗紅，最下方點桑紫。|Use ember and garnet on adjacent right faces. Add plum near the tip.','234'],
+['稜線閃光|Catch the light','把星芒留白，補一小道白色斜線就停筆。|Leave the star white. Add one short diagonal glint and stop.','5'],
+'把暖色改成翡翠綠，保持原本的亮暗位置。遮住星芒，切面還清楚嗎？|Turn the amber into emerald. Cover the sparkle. Are the facets still clear?']
+];
+data.push(['毛絨玩偶|Plush toys','抱著星星的小熊｜毛絨玩偶與柔軟質感|Starry bear · Soft plush textures','25 分鐘，練習把圓形畫得柔軟。用水彩鋪大面積，用色鉛筆畫短毛，最後只在眼睛與縫線點亮。|Use washes for rounded forms, pencil for short fur, and tiny glints on the eyes and stitching.','FFF1D4 E3A269 985838 FFC84B F4A4AC FFFFFF','奶油 蜂蜜 栗棕 星黃 粉桃 雪白|Cream Honey Chestnut Gold Peach White',
+['圓潤底色|Round forms','水彩筆幅 24、濃度 40%。用蜂蜜色輕掃頭和身體，口鼻、腳底留奶油色。|Use Wash at size 24 and 40% opacity. Paint honey on the head and body. Keep the muzzle and soles cream.','103'],
+['柔和暗部|Soft shadows','水彩筆幅 14、濃度 20%。在下巴、手臂內側和腳掌底下疊栗棕。耳心和掌墊加粉桃。|Layer chestnut under the chin, arms and paws with a size 14 wash at 20%. Add peach to ears and pads.','24'],
+['跟著毛流走|Follow the fur','色鉛筆筆幅 2、濃度 55%。額頭往下，臉頰往外。畫三五根就停一停，讓底色透出來。|Use Pencil at size 2 and 55%. Work down the forehead and outward on the cheeks. Leave gaps between tufts.','102'],
+['挑亮絨毛|Lift the fluff','用奶油色從輪廓內往外短掃幾筆，再用細白筆點亮眼睛。星星抱枕邊緣加短縫線。|Flick a few cream hairs past the outline. Dot the eyes in white and stitch around the star pillow.','05'],
+'換成你喜歡的毛色。讓一邊耳朵逆光，另一邊留在陰影裡。瞇起眼，還看得出圓鼓鼓的臉嗎？|Choose a new fur color. Backlight one ear and shade the other. Does the face still look round when you squint?']);
+function svg(s){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" stroke="#493c40" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">'+s+'</svg>'}
+let serial=0,prefix,defs,region=0,visibleInk,texture=true,seed=1;
+const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+function initPaint(){
+prefix='a'+(++serial)+'x';seed=87;region=0;visibleInk=['#65423f','#244b46','#653f34','#4a3046','#613e39'][u];
+defs='<pattern id="'+prefix+'grain" width="41" height="43" patternUnits="userSpaceOnUse">'+rep(76,i=>{
+let x=~~(rnd()*41),y=~~(rnd()*43);
+return '<path d="M'+x+' '+y+'l'+(1+~~(rnd()*10))+' -'+(1+~~(rnd()*5))+'" stroke="'+(i%3?'#fffde5':'#532836')+'" stroke-width="'+(.2+rnd()*.56).toFixed(2)+'" opacity="'+(i%3?.29:.13)+'"/>'})+'</pattern>';
+}
+function mix(hex,t){return '#'+[1,3,5].map(j=>{let x=parseInt(hex.slice(j,j+2),16);return Math.round(t>0?x+(255-x)*t:x*(1+t)).toString(16).padStart(2,'0')}).join('')}
+function part(d,n,l=1,thin=false,form='path',extra=''){
+const id=(openMode?'free':'guide')+counter++,clr=stage>=l?P[n]:null;
+if(!live&&stage>0&&l>stage&&((l===4&&!(u===0&&n===5&&!thin))||(u===2&&l===3)))return '';
+const tag='<'+form+' '+(form==='path'?'d="'+d+'"':d),w=thin?1.18:2.2;
+let fill=clr||'#fff',hatch='';
+if(clr&&texture){
+const ref=prefix+'p'+region++,strength=live||stage>=3?1:stage===2?.58:.26;
+let stops=[[0,.58],[23,.28],[50,0],[74,-.08],[92,-.26],[100,-.36]];
+if(u===3)stops=[[0,-.23],[15,.06],[38,.44],[43,.1],[52,.18],[78,-.16],[100,-.36]];
+defs+='<linearGradient id="'+ref+'" x1="0%" x2="'+(thin?85:36)+'%" y1="0%" y2="100%">'+stops.map(([pos,t])=>'<stop offset="'+pos+'%" stop-color="'+mix(clr,t*strength)+'"/>').join('')+'</linearGradient>';
+fill='url(#'+ref+')';
+hatch=tag+' fill="url(#'+prefix+'grain)" pointer-events="none" stroke="none" opacity="'+(thin?.49:.83)+'"/>';
+}
+return tag+' fill="'+fill+'" stroke="'+visibleInk+'" stroke-width="'+w+'" '+extra+'/>'+hatch}
+function story(s,k){
+const ink=visibleInk,white='#fff9e9',pink='#ff9393',fine=k>=3&&texture;
+const dot=(x,y,r,f,h=r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+h+'" stroke="none" fill="'+f+'"/>',glow=(d,f,a=.65)=>'<path fill="'+f+'" stroke="none" opacity="'+a+'" d="'+d+'"/>',edge=(d,n,t=1)=>part(d,n,t,true),glint=(x,y,r)=>G(x,y,0,edge('M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z',5,1),r),heart=(x,y,a,r,n)=>G(x,y,a,edge('M0 8C-21 -4 -5 -15 0 -6C8 -16 19 -4 0 8Z',n,2),r);
+function face(x,y,z=1,sleep=false){return G(x,y,0,rep(2,i=>G(i?15:-15,0,0,(sleep?L('M-5 0Q0 6 5 0',ink,2.5):dot(0,0,3.3,ink,4.5)+dot(-1,-1.5,1.12,'white'))+(k>=2?dot(i?5:-5,6,5.5,pink,2.9):'')))+L('M-4 5Q0 10 4 5',ink,1.9),z)}
+const petal=(x,y,z,n)=>G(x,y,0,rep(5,i=>G(0,0,72*i,O(0,-7,5.4,7.4,n,2,true)))+O(0,0,4,4,0,1,true),z);
+if(u===0){
+const cat=edge('M-32 9Q-36 0 -32 -13L-31 -34Q-30 -40 -24 -36L-10 -23Q0 -26 12 -23L26 -35Q33 -40 33 -32L32 -11Q40 13 24 18Q2 25 -23 18Z',0)+edge('M-27 -17L-27 -29L-17 -20Z M19 -20L28 -29L28 -16Z',2,2)+(k>=2?glow('M-31 4Q-18 7 0 -9Q10 3 33 4Q31 21 0 19Q-30 21 -31 4',white,.86):'')+face(0,-4)+L('M-22 0L-42 -4M-22 5L-41 7M22 0L41 -4M22 5L40 7M-8 -22L-6 -16M0 -23V-13M8 -22L6 -16',ink,1.5);
+s+=G(280,121,4,cat,.87)+edge('M248 132H322V143H248Z',0)+O(263,135,8,6,5,1,true)+O(293,136,8,6,5,1,true)+L('M261 136v4M265 136v4M292 136v4M296 136v4',ink,1)+face(99,54,.44)+face(251,45,.38,true)+face(77,151,.63,true)+heart(231,93,-18,.79,2)+heart(301,61,17,.55,2)+glint(203,47,.7)+glint(83,89,.68)+glint(103,159,.54);
+}
+if(u===1){
+function sheep(x,y,z){return G(x,y,0,edge('M-20 9H-13V28Q-17 31 -20 28Z M15 9H22V28Q18 31 15 28Z',4,2)+part('M-29 11Q-43 5 -33 -6Q-36 -20 -22 -19Q-17 -32 -4 -25Q7 -35 16 -23Q31 -27 31 -12Q45 -4 34 7Q36 22 20 20Q10 30 0 21Q-12 30 -19 20Q-31 23 -29 11Z',5)+O(-20,-5,8,5,1,2,true)+O(20,-5,8,5,1,2,true)+O(0,0,17,15,0,1,true)+edge('M-15 -9Q-22 -18 -9 -18Q-4 -26 4 -19Q15 -23 16 -13Q10 -6 4 -10Q-4 -4 -8 -10Q-11 -7 -15 -9Z',5)+face(0,0,.6)+L('M-28 7q5 4 7 -1M21 11q4 3 6 -2',ink,1.1),z)}
+s+=sheep(247,163,.57)+sheep(149,171,1.02)+face(230,71,1.05,true)+heart(188,135,12,.55,1)+petal(79,227,.63,5)+petal(100,236,.57,1)+petal(259,220,.58,5)+petal(282,230,.76,1)+glint(60,49,.64);
+}
+if(u===2){
+const bun=G(163,59,-4,part('M-31 17Q-41 4 -25 -9Q-48 -48 -33 -52Q-21 -57 -12 -16L8 -16Q10 -55 23 -54Q39 -51 23 -10Q41 -1 34 17Z',5)+edge('M-26 -18Q-39 -48 -31 -46Q-26 -45 -20 -19Z M14 -20Q18 -48 23 -47Q29 -45 19 -16Z',1,2)+face(0,0,1.05)+L('M-5 6Q0 1 5 6L0 9Z',ink,1.5)+petal(28,-14,.66,2),1.01);
+s+=bun+G(165,77,-3,edge('M-42 -1H41V9H-42Z',1)+O(-22,3,10,8,5,1,true)+O(22,3,10,8,5,1,true)+L('M-24 6v4M-20 6v4M21 6v4M25 6v4',ink,1))+face(179,137,.46)+face(254,218,.65,true)+heart(72,32,-20,.9,1)+heart(206,29,20,.6,1)+glint(316,107,1)+glint(41,139,.72)+glint(327,172,.57);
+}
+if(u===3){
+const wing=part('M0 0Q-16 -23 -42 -26Q-65 -28 -56 -12Q-48 -2 -32 1Q-58 0 -44 15Q-34 20 -22 16Q-41 26 -26 31Q-7 31 0 10Z',5)+L('M-44 -16Q-33 -8 -21 -6M-35 7L-25 7',ink,1.3);
+s+=G(113,128,-8,wing,.98)+G(248,127,9,'<g transform="scale(-1 1)">'+wing+'</g>',.98)+face(181,150,.95,true)+G(180,62,0,part('M0 0Q-49 -35 -38 -1Q-48 31 0 8Q48 31 38 -1Q50 -35 0 0Z',2,2)+L('M-22 -2L-7 4L-22 8M22 -2L7 4L22 8',ink,1.35)+O(0,4,9,8,0,1,true)) +heart(116,85,-25,.9,0)+heart(256,89,22,.7,0)+glint(224,189,.73)+glint(101,172,.8);
+}
+if(u!==4)return s;
+if(openMode)return O(180,176,66,66,1)+O(128,51,28,28,1)+O(229,46,27,27,1)+O(180,88,76,59,1)+O(180,104,32,25,0)+face(180,82,2)+O(121,164,23,34,1)+O(239,164,23,34,1)+O(122,211,34,35,1)+O(238,211,34,35,1);let soft=(x,y,a,b,n,tilt=0,fur=true)=>{let shape=O(0,0,a,b,n,1,false);
+if(k>=2)shape+=glow('M'+(-a*.9)+' '+(b*.38)+' Q'+(a*.6)+' '+b+' '+(a*.88)+' '+(-b*.4)+' Q'+a+' '+(b*.53)+' '+(a*.39)+' '+(b*.87)+' Q'+(-a*.48)+' '+(b*1.21)+' '+(-a*.9)+' '+(b*.38),P[2],.32);
+if(fur&&fine){
+shape+=rep(Math.round(a*b/14),i=>{let t=rnd()*6.28,r=Math.sqrt(rnd())*.92,xx=a*r*Math.cos(t),yy=b*r*Math.sin(t),lr=xx/a;return L('M'+xx.toFixed(1)+' '+yy.toFixed(1)+'q'+(lr*2).toFixed(1)+' 1 '+(lr*3.4).toFixed(1)+' '+(1.6+rnd()*2.7).toFixed(1),i%4===0?'#b5745277':'#fff1cc99',.7+rnd()*.55)});
+shape+=rep(Math.floor(a*1.65),i=>{let t=rnd()*6.28,dx=Math.cos(t),dy=Math.sin(t);return L('M'+((a-2)*dx).toFixed(1)+' '+((b-2)*dy).toFixed(1)+'l'+(dx*4.3+1).toFixed(1)+' '+(dy*4.3+1).toFixed(1),i%3?'#efb67f':'#ab683e',1.1)})}
+return G(x,y,tilt,shape)};
+const star=part('M0 -36Q5 -37 13 -15L35 -12Q44 -10 29 3L22 10L26 31Q26 38 15 32L0 24L-19 34Q-29 37 -24 17L-22 10L-38 -5Q-42 -13 -24 -13L-12 -15L-5 -32Q-3 -36 0 -36Z',3,1)+face(0,0,.73,true);
+s=O(180,134,148,113,4,1,true)+O(181,229,124,19,2,2,true)+G(76,73,-21,star,.46)+glint(285,77,.85)+glint(65,145,.89)+glint(294,160,1.12)+heart(270,48,24,.72,4)+heart(82,106,-3,.48,4);
+s+=soft(180,171,66,67,1)+soft(128,51,28,28,1)+O(128,51,17,17,4,2,true)+soft(229,46,27,27,1)+O(229,46,17,17,4,2,true);
+s+=soft(180,88,76,59,1,-4)+G(180,87,-4,O(0,17,32,25,0)+rep(2,i=>G(i?34:-34,-4,0,dot(0,0,6.4,ink,7.6)+(k===4||!k?dot(-2,-2,2.3,'white'):'')+(k>=2?dot(i?9:-9,14,10,pink,5):'')))+glow('M-10 9Q-10 0 0 2Q13 1 10 9L2 15Q-3 18 -10 9',ink,1)+L('M0 14V21Q-6 29 -13 22M0 21Q8 29 14 21',ink,2)+rep(6,i=>L('M0 '+(-55+i*6)+'l1 3',ink,1.15)));
+s+=G(231,56,22,part('M-2 -3Q-28 -27 -23 -2Q-29 15 0 5Q25 16 21 -2Q30 -25 -2 -3Z',4,2)+O(0,0,6,6,3));
+s+=G(180,179,-8,star,1.08)+soft(128,165,23,36,1,-40)+soft(233,165,23,36,1,40);
+for(let i of [-1,1]){
+s+=soft(180+i*58,211,34,35,1,i*24)+G(180+i*58,213,i*24,O(0,0,21,23,0)+O(0,6,11,9,4,2,true)+rep(3,j=>O((j-1)*10,-7-(j===1?4:0),3.7,4,4,2,true)))}
+s+=petal(73,221,1,5)+petal(55,205,.68,3)+petal(292,220,.84,3)+petal(279,233,.56,5);
+if(k===4)s+=rep(12,i=>G(179,179,i*30,L('M0 -24l2 1',white,1.5)))+glint(102,33,.55)+glint(253,125,.66);
+return s
+}
+
+
+function compose(s,k){
+let bg='',fg='',detail='',light='#fffbe2',ink=visibleInk,done=k===4;
+const B=(d,n,l=1)=>part(d,n,l,true),E=(x,y,r,n,l=1)=>O(x,y,r,r,n,l,true),brush=(d,c,w=1,alpha=.65)=>'<g opacity="'+alpha+'">'+L(d,c,w)+'</g>',shade=(d,f,a=.4)=>'<path d="'+d+'" fill="'+f+'" stroke="none" opacity="'+a+'"/>',spark=(x,y,r)=>G(x,y,0,shade('M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9',light,1),r);
+function sprig(x,y,a,z,n,m){return G(x,y,a,L('M0 0Q-4 -31 6 -72',ink,1.4)+rep(3,i=>G(i*1.4,-9-i*17,i*4,B('M0 0Q-29 -1 -23 -23Q-5 -21 0 0Z',n,2)+B('M0 -5Q4 -25 24 -21Q21 -6 0 -5Z',m,2)+L('M0 0L-17 -17M0 -5L17 -17',ink,.72)))+B('M5 -60Q-6 -77 11 -90Q19 -79 5 -60Z',n,2),z)}
+function bloom(x,y,z,n,m){return G(x,y,15,rep(5,i=>G(0,0,i*72,O(0,-8,5,8,n,2,true)))+E(0,0,4,m),z)}
+const mist=(x,y,z)=>G(x,y,0,B('M0 0Q-1 -9 10 -8Q19 -25 35 -15Q46 -21 50 -9Q65 -9 65 0Z',5,1),z);
+if(u===0){
+bg=B('M47 210V32H313V210Z',3,2)+mist(183,67,.74)+mist(51,127,.68)+B('M48 173Q109 113 201 169Q253 121 313 137V210H48Z',1,2)+B('M40 212V27H53V212Z M309 212V27H322V212Z',0)+B('M33 18H328V32H33Z',0);
+bg+=sprig(72,211,-20,.77,1,4)+sprig(291,204,18,.87,1,4);
+fg=B('M32 198H111V213H32Q23 204 32 198Z',4,2)+B('M44 185H115V198H44Q37 192 44 185Z',0)+L('M36 205H96M48 190H109',ink,1)+B('M61 185V172H93V185Z',2)+B('M55 173Q46 126 79 128Q105 127 99 173Z',1,2)+L('M62 171Q55 143 74 131M87 132Q99 144 91 172',ink,1)+bloom(81,128,.65,2,0);
+fg+=B('M256 189Q304 169 316 186Q323 207 288 213L287 204Q312 200 306 189Q305 185 289 194Z',0)+O(275,222,49,8,3,2,true)+B('M241 181Q238 223 267 222H279Q305 215 302 181Z',5,1)+O(271,181,31,7,0,1,true)+O(271,182,25,4,2,2,true)+bloom(271,204,.77,2,0);
+fg+=G(83,225,-22,B('M0 0Q9 -11 23 0Q13 11 0 0Z',1,2))+bloom(100,228,.69,2,0);
+if(texture&&k>=3){
+detail+=shade('M132 127Q173 145 224 126Q257 157 239 201Q260 148 217 125Q175 137 132 127','#73c7cb',.55)+brush('M140 182Q173 190 226 179','#dbfcf6',2)+brush('M141 199Q178 208 213 200','#387782',.9)+brush('M249 192Q250 211 260 216',light,3);
+for(let [x,y,r] of [[99,55,1],[251,46,.8]])detail+=G(x,y,13,rep(6,i=>G(0,0,i*60,rep(5,j=>brush('M'+(j-2)+' -13Q'+(j-3)*3+' -22 '+(j-2)*3+' -'+(25+~~(rnd()*10)),j%2?light:'#b54b39',.8,.66))))+rep(20,i=>G(0,0,i*18,brush('M0 -6v-3','#8f462c',1.2))),r);
+if(done)detail+=spark(136,153,.85)+spark(221,185,.57)+rep(14,i=>brush('M'+(144+~~(rnd()*80))+' '+(182+~~(rnd()*34))+'l1 -1',light,1.8,.9))+brush('M259 169Q249 160 260 150T261 131M276 163Q269 157 277 147',light,2.4,.93)}
+}
+if(u===1){
+fg=mist(273,71,.78)+L('M137 49q6 -4 11 3q2 -8 11 -8 M170 67q4 -4 8 0q2 -6 8 -6 M278 41q5 -4 8 1q2 -6 9 -5',ink,1.65);
+for(let [x,y,z] of [[57,116,.69],[75,117,.92],[144,131,.58],[287,135,.84],[308,130,.62]])fg+=G(x,y,0,B('M0 4Q-19 0 -2 -55Q16 -6 0 4Z',4,3)+L('M0 11V-23',ink,1.3),z);
+fg+=B('M88 101H134V128H88Z',5,2)+B('M88 101L104 86L121 101V128H88Z',0,2)+B('M83 103L103 82L133 83L150 103H121L104 88L89 104Z',1,2)+B('M96 127V111H106V127Z M125 108H133V117H125Z',4,3)+L('M106 86L123 103M117 86L132 102',ink,1);
+fg+=G(307,230,-13,sprig(0,0,19,.87,3,2)+bloom(-3,-41,.67,5,1),1)+sprig(34,229,-5,.62,3,2);
+if(texture&&k>=3){for(let j=0;j<4;j++)detail+=brush('M23 '+(137+j*4)+' Q71 '+(111+j*4)+' 160 '+(142+j*4),j%2?'#246349':'#f2f1b4',1.7);
+detail+=rep(80,i=>{let x=25+rnd()*306,y=202+Math.sin(x/60)*-9+rnd()*29;return brush('M'+x.toFixed(1)+' '+y.toFixed(1)+'q2 -4 5 -4',i%3?'#dcedac':'#1c544a',.9,.62)});
+detail+=rep(17,i=>brush('M'+(174+~~(rnd()*52))+' '+(62+~~(rnd()*32))+'h'+(8+~~(rnd()*45)),light,1.4,.54));
+if(done)detail+=rep(12,i=>spark(42+rnd()*278,180+rnd()*54,.24+rnd()*.26))}
+}
+if(u===2){
+bg=B('M20 226L30 174L321 162L345 222L231 250L81 247Z',4,2);
+for(let i=0;i<8;i++)bg+=L('M'+(39+i*38)+' 178l19 57',ink,1);
+bg+=G(93,133,-25,B('M-16 7Q-28 -109 0 -124Q29 -122 17 8Z',1)+rep(5,i=>G(0,-99+i*19,0,B('M-10 2Q-1 -11 12 -6Q5 5 -10 2Z',0))),.86)+sprig(242,123,30,1.34,3,4)+sprig(220,124,2,1.23,4,3)+bloom(253,40,1.4,0,2)+bloom(295,69,1,0,2);
+s=G(30,36,-3,s,.8);
+fg=G(262,214,12,O(0,0,36,29,2,2,true)+B('M-12 -28Q-25 -59 -52 -41Q-35 -20 -12 -28Z',3,3)+L('M-9 -25L-36 -39',ink,1),1)+G(303,222,-16,O(0,0,31,26,0,1,true)+rep(8,i=>G(0,0,i*45,B('M3 0L21 -7Q28 0 21 7Z',2,2))),.95)+bloom(54,222,1.04,0,2)+bloom(32,207,.71,0,2);
+if(texture&&k>=3){detail+=G(30,36,-3,rep(11,i=>brush('M'+(62+i*22)+' 211l2 -10',ink,.65,.3))+rep(30,i=>brush('M'+(70+~~(rnd()*200))+' '+(112+~~(rnd()*90))+'l5 -2','#995f34',.66,.45))+brush('M68 103L58 212 M287 101L300 211',ink,1.2),.8);
+if(done)detail+=brush('M241 199Q252 190 262 194',light,3,.93)+rep(8,i=>brush('M'+(244+~~(rnd()*29))+' '+(208+~~(rnd()*22))+'l1 -1',light,1.2))}
+}
+if(u===3){
+bg=O(180,133,168,119,4,1,true)+O(180,133,155,107,3,2,true)+O(180,133,150,102,4,2,true);
+for(let i=0;i<24;i++){let a=i*Math.PI/12;bg+=E(180+160*Math.cos(a),133+113*Math.sin(a),2.7,0,2)}
+bg+=B('M99 83Q39 115 84 163Q18 119 99 83Z',0);
+s=G(22,14,0,s,.88);
+for(let j=0;j<2;j++)fg+=G(j?232:128,226,j?40:-40,sprig(0,0,0,1.07,0,1)+bloom(-3,2,.72,2,0),.96);
+fg+=bloom(153,229,.64,0,3)+bloom(208,227,.55,0,3);
+if(texture&&k>=3){detail+=G(22,14,0,rep(16,i=>brush('M'+(150+~~(rnd()*37))+' '+(132+~~(rnd()*27))+'l'+(8+~~(rnd()*23))+' -22',light,.8,.45))+brush('M97 108L178 61L216 83M116 178L135 128',light,2,.85),.88);
+if(done)detail+=spark(131,111,1.3)+spark(200,145,.87)+spark(215,115,.42)+rep(44,i=>spark(i%2?68+rnd()*55:239+rnd()*60,64+rnd()*108,.13+rnd()*.36))}
+}
+let effects='';
+if(texture&&k>=3){
+if(u===0){
+effects+=rep(20,i=>brush('M'+(19+i*16)+' 236q4 -3 10 -2','#885332',.7,.38))+rep(12,i=>brush('M'+(121+i*2)+' '+(194+~~(rnd()*10))+'l3 -1','#e7ffff',.93,.6));
+effects+=brush('M164 99Q164 114 158 124L154 128','#89c2c2',3,.45)+brush('M49 34V117M312 36V124',light,2,.8)+brush('M238 203Q229 216 201 221','#e5ffff',1.6,.9);
+for(let a of [0,1,2])effects+=G(277+a*7,191,0,brush('M0 0l-1 4',light,1.3,.95));
+}
+if(u===1){
+for(let [x,y,z] of [[164,145,.58],[243,137,.7],[313,128,.35]])effects+=G(x,y,0,rep(13,i=>brush('M'+i*2+' 0l1 -'+(3+~~(rnd()*8)),'#417865',1.5,.46)),z);
+for(let j=0;j<3;j++)for(let i=0;i<76;i++){
+let x=23+i*4.1,y=160-23*Math.sin((x-15)/56)+j*5;
+if(x<167||x>312)continue;
+let xx=x.toFixed(1),yy=(143+25*Math.sin((x-146)/57)+j*4).toFixed(1);
+effects+=brush('M'+xx+' '+yy+'q1 -3 4 -2',i%3?'#eff3bf':'#155845',.97,.73)}
+effects+=rep(26,i=>brush('M'+(141+~~(rnd()*53))+' '+(103+~~(rnd()*12))+'h'+(6+~~(rnd()*18)),light,.75,.44));
+effects+=rep(24,i=>brush('M'+(34+i*3)+' '+(188-i*.57).toFixed(1)+'q3 -6 6 -2','#ffe5ab',1.1,.8))}
+if(u===2){
+let weave=rep(42,i=>brush('M'+(75+i*5)+' 107l-12 102','#9e5740',.55,.21))+rep(22,i=>brush('M68 '+(106+i*5)+'q117 9 221 0',light,.7,.26));
+for(let [x,y,a] of [[101,135,-18],[179,135,16],[257,135,-18],[139,188,15],[216,188,-15]])weave+=G(x,y,a,rep(21,j=>brush('M'+(-12+~~(rnd()*24))+' '+(5+~~(rnd()*7))+'l1 -1','#a05f25',1.05,.6))+brush('M-18 1Q-13 -9 0 -10',light,1.3,.9));
+weave+=rep(22,i=>brush('M'+(59+i*9)+' '+(224+Math.sin(i/26*Math.PI)*4).toFixed(1)+'h5','#fff2ca',1.4,.93));
+effects+=G(30,36,-3,weave,.8);
+effects+=rep(8,i=>brush('M'+(79+i*26)+' 229l-1 5','#37654a',.85,.6))}
+if(u===3)effects+=rep(30,i=>G(180,141,i*12,brush('M0 -93v'+(i%3?4:9),light,.86,.73)))+brush('M184 67L245 110L234 157','#ffedd1',1.25,.95);
+}
+let body=bg+s+fg+'<g pointer-events="none">'+detail+effects+'</g>';
+body=story(body,k);return svg('<defs>'+defs+'</defs>'+body)}
+const O=(x,y,a,b,n,l=1,h=false)=>part('cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'"',n,l,h,'ellipse'),L=(d,c='#493c40',w=2)=>'<path pointer-events="none" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>',G=(x,y,a,s,z=1)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+z+')">'+s+'</g>';
+
+
+function picture(k,active=false,open=false){
+initPaint();openMode=open;stage=k;live=active;counter=0;P=data[u][3].split(' ').map(x=>'#'+x);let s='';
+if(u===0){
+s=part('M31 210H329L347 239H13Z',0)+L('M47 207V32H313V207 M48 155H312 M179 32V92','#927a71',3)+part('M148 95L145 123Q98 149 115 208Q122 233 180 232Q241 233 246 205Q258 151 215 123L212 95Z',5,4)+part('M113 165Q181 178 246 165Q257 228 181 227Q104 228 113 165Z',3,2,true)+L('M117 155H242','#bba39b',2)+part('M105 59Q165 91 200 213L194 214Q159 99 102 64Z',1,2,true)+part('M246 52Q192 91 160 212L154 211Q186 91 243 47Z',1,2,true)+part('M150 107Q111 112 103 87Q136 82 150 107Z',1)+part('M212 91Q223 65 258 76Q246 100 212 91Z',1);
+for(let [x,y,r] of [[99,55,1],[251,46,.8]])s+=G(x,y,13,rep(6,i=>G(0,0,i*60,O(0,-21,12,19,2,1,true)))+O(0,0,12,12,0),r);
+s+=O(180,96,38,7,3,2,true)+part('M234 145Q267 215 209 226Q243 208 234 145Z',4,3,true)+part('M126 213Q175 235 230 215Q222 235 180 235Q143 235 126 213Z',4,3,true);
+if(!open&&(k===0||k===4))s+=part('M134 149Q120 163 126 187Q131 190 133 179Q131 167 140 154Z',5,4,true)+O(132,199,3,5,5,4,true);
+}
+if(u===1){
+s=part('M20 229V75Q20 20 76 20H284Q340 20 340 75V229Q340 242 325 242H35Q20 242 20 229Z',0)+O(230,77,34,34,1)+part('M55 74Q42 61 71 56Q89 22 116 55Q145 49 152 74Z',5,4,true)+part('M20 125Q77 57 145 103Q180 130 221 105Q287 79 340 118V202H20Z',2,2)+part('M20 128Q90 102 192 146Q271 169 340 123V212H20Z',3,3)+part('M20 161Q100 122 208 178Q288 199 340 160V227H20Z',2,2)+part('M20 175Q79 137 190 188Q266 212 340 171V230Q340 242 325 242H35Q20 242 20 230Z',3,3)+part('M20 222Q157 147 340 208V229Q340 242 325 242H35Q20 242 20 229Z',4,3);
+if(!open&&(k===0||k===4))for(let [x,y,z] of [[55,229,.65],[99,217,.8],[149,209,.88],[204,211,1],[268,221,1.2],[310,230,.7]])s+=G(x,y,-7,part('M0 0Q-19 0 -21 -16Q-3 -15 0 0Z',2,4,true)+part('M0 0Q1 -21 20 -22Q18 -3 0 0Z',5,4,true),z)}
+if(u===2){
+s=part('M112 93Q100 14 180 14Q258 14 248 93H229Q238 32 180 32Q123 32 131 93Z',1)+part('M66 82Q180 92 294 82L311 220Q310 240 288 240H72Q50 240 49 220Z',0)+part('M50 216Q180 225 310 216Q315 240 288 240H72Q46 240 50 216Z',1)+part('M64 75Q180 84 296 75V97Q180 106 64 97Z',1);
+if(!open&&(k===0||k>=2)){for(let [x,y,a] of [[101,135,-18],[179,135,16],[257,135,-18],[139,188,15],[216,188,-15]])s+=G(x,y,a,part('M-26 0Q-5 -33 26 0Q0 33 -26 0Z',2,2)+part('M16 -8Q19 -27 39 -18Q30 -4 16 -8Z',a<0?3:4,3,true)+O(-7,-5,5,2,5,4,true));s+=rep(12,i=>O(76+i*19,87+4*Math.sin(i/11*Math.PI),5,1.7,5,4,true))}
+}
+if(u===3){
+s=L('M53 15Q111 19 180 52Q249 19 307 15',k?'#efb352':'#674353',3)+O(180,42,16,22,0)+O(180,41,8,12,5,1,true)+part('M180 55L269 107L248 184L180 247L112 184L91 107Z',1,2);
+if(!open){let a=[[180,55],[269,107],[248,184],[180,247],[112,184],[91,107]],b=[[180,89],[229,120],[216,166],[180,201],[144,166],[131,120]],pt=x=>x.join(' ');s+=rep(6,i=>{let j=(i+1)%6;return part('M'+[a[i],a[j],b[j],b[i]].map(pt).join('L')+'Z',[1,3,4,2,0,0][i],[2,3,3,3,2,1][i],true)})+part('M180 89L229 120L216 166L180 201L144 166L131 120Z',1,2)+part('M180 201L216 166L229 120L195 163Z',2,3,true)+part('M151 111L155 126L170 130L155 134L151 149L147 134L132 130L147 126Z',5,4,true)+part('M162 157L191 117L169 155Z',5,4,true)}
+s+=rep(2,i=>G(i?302:58,i?162:107,0,part('M0 -18L4 -4L14 0L4 4L0 18L-4 4L-14 0L-4 -4Z',0,1,true)))}
+return compose(s,k)}
+let openMode=false;
+function sw(c){return '<i class="chip" style="background:'+c+'"></i>'}
+function study(i){step=i;let d=data[u][5+i];pick(P[+d[2][0]]);el('large').innerHTML='<h2>0'+(i+1)+' · '+T(d[0])+'</h2>'+picture(i+1)+'<p>'+T(d[1])+'</p>'+[...d[2]].map(n=>sw(P[n])+P[n]).join('　');el('zoom').showModal()}
+function choose(i){location.href='color.html?lesson='+(i+1)}
+let finished=false;
+function markLabel(){el('mark').textContent=finished?T('✓ 已完成 · 重新練習|✓ Completed · Practice again'):T('完成本單元|Mark complete');el('mark').setAttribute('aria-pressed',finished)}
+function markDone(){finished=!finished;try{localStorage.setItem('atelierFinished'+u,JSON.stringify(finished))}catch{}markLabel()}
+function render(){
+let d=data[u];el('cover').innerHTML=picture(4);
+el('brushLabel').textContent=T(['玻璃反光與花瓣細紋|Glass and petals','薄霧、茶壟與嫩葉|Mist, rows and shoots','帆布織紋與果皮|Canvas and citrus','切面、金邊與星芒|Facets and gold','短毛、長毛與絨面|Fur, tufts and plush'][u]);
+el('brushAdvice').textContent=T(['先用淡青色順著瓶壁畫長弧，右側再疊一層深青。花瓣從花心向外輕掃，收筆時慢慢抬手。杯口和玻璃只留幾小段亮白。|Curve pale aqua along the glass. Deepen the right edge. Flick strokes outward from the flower centers and lift the pencil as you go. Leave a few white glints.','天空用側鋒輕輕橫掃，遠山交界留一條淺霧。順著坡度疊出弧形茶壟，前景用短短的成對斜線畫新芽。|Use the side of a pencil for long horizontal strokes. Save a pale mist along the ridge. Curve the tea rows and pair short strokes for shoots.','袋身先輕排一層斜線，再轉動紙張，用更淡的短線交叉。檸檬下緣用赭黃點出細孔，亮面留白，和布料的紋理做區別。|Build the weave with light diagonal strokes. Turn the paper and cross them with softer marks. Stipple ochre on the underside of the lemon.','深色背景用同方向的排線慢慢疊深。寶石每換一個切面，就換一次下筆角度。把最亮的白色留到最後，只放在兩三條稜線上。|Layer parallel strokes on the dark backdrop. Change direction for each facet. Keep the brightest white for two or three edges.','摸摸身邊的玩偶。先在耳朵試三組短線，讓線尾長短不一。胸口多留亮色，手臂壓住抱枕的位置再疊深。比較兩邊，你會看見長毛蓬鬆，短毛緊密。|Try three tufts on an ear, varying their length. Keep the chest light and deepen the area where the arms press into the cushion. Compare short, dense fur with longer fluff.'][u]);
+el('grainBtn').textContent=texture?T('範例：看平塗|Flat example'):T('範例：看紙紋|Textured example');el('big').textContent=T('放大作品|Enlarge');el('lang').textContent=english?'中文':'English';document.documentElement.lang=english?'en':'zh-Hant';
+el('print').textContent=T('列印本課|Print lesson');try{localStorage.setItem('hibiLanguage',english?'en':'zh')}catch{}
+el('tabs').innerHTML='<a href="index.html">'+T('首頁|Home')+'</a> / <a href="index.html#color">'+T('課程地圖 · 著色技巧|Course map · Coloring')+'</a> / <b>'+T(d[0])+'</b>';markLabel();
+el('meta').textContent='COLOR STUDIES    /    0'+(u+1)+'    ·    '+[15,15,20,20,25][u]+' MIN';
+el('title').textContent=T(d[1]);el('intro').textContent=T(d[2]);el('steps').innerHTML=rep(4,i=>{let a=d[i+5];return '<button class="step" onclick="study('+i+')">'+picture(i+1)+'<b>0'+(i+1)+'　'+T(a[0])+'</b>'+[...a[2]].map(n=>sw(P[n])).join('')+'<br>'+T(a[1])+'</button>'});
+el('tip').innerHTML='<b>'+T('換你設計|Your variation')+'</b>　'+T(d[9]);
+el('practice').textContent=T('筆刷練習室|Brush studio');el('undo').textContent=T('復原|Undo');el('reset').textContent=T('重新著色|Reset');el('save').textContent=T('下載 PNG|Save PNG');el('custom').title=T('自選色|Custom color');el('foot').textContent=T('點步驟可放大對照。色碼為螢幕 HEX 色，紙上練習可在色票旁記下手邊的筆號。作品只存在本機瀏覽器。|Tap any step to enlarge it. HEX colors are for screens. Write your marker codes on the printed sheet. Work stays in this browser.');
+draw()}
+function draw(){
+let names=T(data[u][4]).split(' ');
+el('art').innerHTML=picture(0,false,free);openBook();
+el('blank').textContent=free?T('完整線稿|Guided sheet'):T('自由線稿|Open outline');
+el('palette').innerHTML=rep(6,i=>'<button class="paint" title="'+P[i]+'" onclick="pick(P['+i+'])">'+sw(P[i])+names[i]+'</button>');pick(paint||P[[2,3,2,1,1][u]]);
+panel();
+el('paper').innerHTML='<b>'+T('動手練習　｜　我的筆號|Practice sheet · Marker codes')+'</b>'+picture(0,false,free)+'<div id="codes">'+P.map((c,i)=>'<div>'+sw(c)+names[i]+' _______</div>').join('')+'</div>';
+}
+function pick(c){if(kind===3)changeBrush(previous);paint=c;el('custom').value=c;Array.from(el('palette').children).forEach((b,i)=>b.setAttribute('aria-pressed',P[i]===c));el('result').textContent=T('目前用色 |Selected ')+c}
+const canvas=el('inkPad'),ctx=canvas.getContext('2d'),scratch=document.createElement('canvas'),layer=scratch.getContext('2d');
+scratch.width=canvas.width;scratch.height=canvas.height;
+let kind=0,previous=0,stroke=null,pointer=null,books={},pageId='',sizes=[7,17,27,14],alphas=[86,65,42,100],lastPoint,stamp;
+const brushNames=['色鉛筆|Pencil','麥克筆|Marker','水彩|Wash','橡皮擦|Eraser'];
+const book=()=>books[pageId];
+function panel(){
+el('brushes').innerHTML=rep(4,i=>'<button aria-pressed="'+(i===kind)+'" onclick="changeBrush('+i+')">'+T(brushNames[i])+'</button>');
+el('sizeText').textContent=T('筆幅|Size');el('opacityText').textContent=T('濃度|Opacity');
+el('widthSlider').value=sizes[kind];el('alphaSlider').value=alphas[kind];el('sizeValue').textContent=sizes[kind];el('opacityValue').textContent=alphas[kind]+'%';
+el('redo').textContent=T('重做|Redo');el('wide').textContent=document.body.classList.contains('wide')?T('縮小|Collapse'):T('放大畫布|Expand');
+el('undo').disabled=!book().a.length;el('redo').disabled=!book().r.length;
+el('hint').textContent=T(['按住拖曳，沿花瓣或葉片的方向輕掃。重疊幾筆，慢慢加深。|Drag along a petal or leaf. Build tone with repeated strokes.','按住拖曳，整筆濃度一致。抬筆後再疊一層，交界就會加深。|Drag for an even stroke. Lift and draw again to layer the color.','筆緣柔和，適合鋪天空與遠山。降低濃度，逐層上色。|Use a soft edge for sky and hills. Layer washes at low opacity.','拖曳擦去顏色，原本的線稿會保留。|Drag to erase pigment. The outlines stay intact.'][kind]);
+}
+function changeBrush(i){if(stroke)return;kind=i;if(i!==3)previous=i;panel()}
+function persist(){try{localStorage.setItem('atelierBrush2-'+pageId,JSON.stringify(book().a));el('warning').textContent=''}catch{el('warning').textContent=T('瀏覽器無法儲存新筆跡，請先下載 PNG。|Storage unavailable. Save a PNG before leaving.')}}
+function openBook(){
+let id='story-'+u+'-'+Number(free);
+if(!books[id]){let a=[];try{a=JSON.parse(localStorage.getItem('atelierBrush2-'+id)||'[]')}catch{}books[id]={a,r:[]}}
+if(pageId!==id){pageId=id;replay()}panel()
+}
+function brushTip(s){
+const tip=document.createElement('canvas');tip.width=tip.height=112;const x=tip.getContext('2d');let grad=x.createRadialGradient(56,56,0,56,56,56);
+grad.addColorStop(0,s.c);grad.addColorStop(.45,s.c+'a0');grad.addColorStop(1,s.c+'00');
+x.fillStyle=s.k===2?grad:s.c;x.beginPath();x.arc(56,56,55,0,Math.PI*2);x.fill();
+if(s.k===0){let a=x.getImageData(0,0,112,112),r=17;for(let i=3;i<a.data.length;i+=4){r=r*16807%2147483647;a.data[i]*=Math.pow(r/2147483647,5)*.73}x.putImageData(a,0,0)}
+return tip
+}
+function beginLayer(s){
+layer.clearRect(0,0,1800,1300);stamp=brushTip(s);lastPoint=null;layer.strokeStyle=s.c;layer.lineCap='round';layer.lineJoin='round';
+}
+function segment(s,q){
+let a=lastPoint||q,dx=q[0]-a[0],dy=q[1]-a[1],w=s.w*q[2];
+if(s.k===1||s.k===3){
+layer.lineWidth=w;layer.beginPath();layer.moveTo(a[0],a[1]);layer.lineTo(q[0]+.01,q[1]);layer.stroke()
+}else{
+let n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/Math.max(1,w*(s.k===0?.16:.2))));
+layer.globalAlpha=s.k===2?.42:1;
+for(let j=1;j<=n;j++){let t=j/n,b=s.w*(a[2]+(q[2]-a[2])*t);layer.drawImage(stamp,a[0]+dx*t-b/2,a[1]+dy*t-b/2,b,b)}
+layer.globalAlpha=1}
+lastPoint=q
+}
+function merge(s){ctx.save();ctx.globalAlpha=s.o;ctx.globalCompositeOperation=s.k===3?'destination-out':'source-over';ctx.drawImage(scratch,0,0);ctx.restore()}
+function replay(){ctx.clearRect(0,0,1800,1300);for(let s of book().a){if(s.clear){ctx.clearRect(0,0,1800,1300);continue}beginLayer(s);s.p.forEach(q=>segment(s,q));merge(s)}}
+const preview=el('activePad'),px=preview.getContext('2d');
+function addPoint(e){
+let r=canvas.getBoundingClientRect(),q=[Math.round((e.clientX-r.left)*1800/r.width),Math.round((e.clientY-r.top)*1300/r.height),e.pointerType==='pen'&&e.pressure>0?Math.round((.38+.92*e.pressure)*100)/100:1];
+if(lastPoint&&q[0]===lastPoint[0]&&q[1]===lastPoint[1])return;
+stroke.p.push(q);let a=lastPoint||q;segment(stroke,q);
+let m=stroke.w+3,x=Math.max(0,Math.min(a[0],q[0])-m),y=Math.max(0,Math.min(a[1],q[1])-m),w=Math.abs(a[0]-q[0])+2*m,h=Math.abs(a[1]-q[1])+2*m;
+px.clearRect(x,y,w,h);px.drawImage(scratch,x,y,w,h,x,y,w,h)
+}
+function cursor(e){const r=canvas.getBoundingClientRect(),v=el('cursor');v.style.display=e.pointerType==='touch'?'none':'block';v.style.left=e.clientX-r.left+'px';v.style.top=e.clientY-r.top+'px';v.style.width=v.style.height=(sizes[kind]*r.width/360)+'px';v.style.borderColor=kind===3?'#333':paint}
+canvas.onpointerdown=e=>{
+if(stroke||e.button!==0)return;e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture(pointer);
+stroke={k:kind,c:kind===3?'#ffffff':paint,w:5*sizes[kind],o:alphas[kind]/100,p:[]};preview.style.opacity=stroke.o;beginLayer(stroke);cursor(e);addPoint(e)
+};
+canvas.onpointermove=e=>{if(stroke&&e.pointerId!==pointer)return;cursor(e);if(stroke)addPoint(e)};
+canvas.onpointerleave=()=>el('cursor').style.display='none';
+function endStroke(e){if(!stroke||e.pointerId!==pointer)return;if(e.type==='pointerup')addPoint(e);merge(stroke);px.clearRect(0,0,1800,1300);book().a.push(stroke);book().r=[];stroke=null;pointer=null;persist();panel()}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=endStroke;
+function back(){if(stroke||!book().a.length)return;book().r.push(book().a.pop());replay();persist();panel()}
+function forward(){if(stroke||!book().r.length)return;book().a.push(book().r.pop());replay();persist();panel()}
+function clearArt(){if(stroke||!book().a.length)return;book().a.push({clear:true});book().r=[];replay();persist();panel()}
+function downloadArt(){
+let img=new Image(),name=T(data[u][1]),cv=document.createElement('canvas');cv.width=1800;cv.height=1300;
+let x=cv.getContext('2d');x.fillStyle='white';x.fillRect(0,0,1800,1300);x.drawImage(canvas,0,0);
+img.onload=()=>{x.globalCompositeOperation='multiply';x.drawImage(img,0,0,1800,1300);let a=document.createElement('a');a.download=name+'.png';a.href=cv.toDataURL('image/png');a.click()};
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(el('art').innerHTML.replace('<svg ','<svg width="1800" height="1300" '))}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?forward():back()}});
+
+u=Math.max(0,Math.min(4,(Number.parseInt(new URLSearchParams(location.search).get('lesson'))||1)-1));
+try{english=localStorage.getItem('hibiLanguage')==='en';localStorage.setItem('hibiRecent',JSON.stringify(5+u));finished=localStorage.getItem('atelierFinished'+u)==='true'}catch{}
+render()
+</script></html>
