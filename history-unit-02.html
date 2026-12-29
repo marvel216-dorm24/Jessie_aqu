@@ -191,7 +191,7 @@ function render(){
  $('good-btn').onclick=()=>showImage($('good-example').toDataURL('image/png'),v('修正方向','Corrected approach'),tr(d.tips));
  $('plate').onclick=$('enlarge').onclick=()=>showImage(d.img,tr(d.name),tr(d.caption)+' · '+d.photo);
  $('prev').disabled=idx===0;$('next').disabled=idx===6;$('prev').textContent=v('← 上一項','← Previous');$('next').textContent=v('下一項 →','Next →');
- $('unit-next').innerHTML='<a href="'+ORIGINAL+ 'history.html">'+v('← 第一單元｜最初的痕跡','← Unit 01 · The Earliest Marks')+'</a><span>'+v('第三單元｜理想之美 · 待推出','Unit 03 · Classical Beauty · Upcoming')+'</span>';
+ $('unit-next').innerHTML='<a href="'+ORIGINAL+ 'history.html">'+v('← 第一單元｜最初的痕跡','← Unit 01 · The Earliest Marks')+'</a><a href="'+ORIGINAL+ 'history-unit-03.html">'+v('第三單元｜理想之美 →','Unit 03 · Classical Beauty →')+'</a>';
  $('footer').textContent=v('年代為約數。七項分頁依視覺概念排列，年代有所重疊。已讀紀錄儲存在這台裝置的瀏覽器，各單元獨立保存。','Dates are approximate. Topics follow visual concepts, so dates overlap. Each unit has its own progress, stored locally in the browser.');
 }
 function setTopic(n,scroll){if(n<0||n>=7)return;idx=n;save();render();if(scroll)document.querySelector('.head').scrollIntoView({behavior:'smooth',block:'start'})}
