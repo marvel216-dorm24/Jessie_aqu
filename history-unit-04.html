@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一筆日和 · 繪畫藝術史 · 帝國的藝術</title>
+<link rel="stylesheet" href="sources.css">
 <style>
 :root{--ink:#243f35;--green:#254f40;--muted:#55665a;--terracotta:#a4512a;--paper:#fcfaf3;--panel:#f2ebdd;--rule:#d8dacd}
 *{box-sizing:border-box}body{width:min(1120px,91%);margin:auto;color:var(--ink);background:var(--paper);font:16px/1.7 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif}h1,h2,h3,.logo{font-family:Georgia,"PMingLiU","Noto Serif CJK TC",serif}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ad6b44;outline-offset:4px}a{text-decoration:none}a:hover,button:hover{color:#b3542b}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;border-bottom:1px solid var(--rule)}.logo{font-size:25px;font-weight:bold;letter-spacing:2px;white-space:nowrap}.logo i{color:#dd702c;font-style:normal}nav{display:flex;gap:25px;align-items:center}nav [aria-current]{font-weight:bold;border-bottom:2px solid #d4874a}.switch{display:flex;gap:2px;border-radius:30px;background:#eeede3;padding:3px}.switch button{padding:6px 14px;border-radius:25px;font-size:14px;white-space:nowrap}.switch [aria-pressed=true]{color:#fff;background:#25523f}
@@ -285,4 +286,6 @@ $('read').onclick=()=>{reviewed=reviewed.includes(idx)?reviewed.filter(x=>x!==id
 $('prev').onclick=()=>setTopic(idx-1,true);$('next').onclick=()=>setTopic(idx+1,true);
 document.addEventListener('click',e=>{if(!$('unit-menu').contains(e.target))$('unit-menu').open=false});
 load();render();
-</script></body></html>
+</script>
+<div class="hibi-sources" role="note"><span lang="zh-Hant">本站的歷史與知識內容整理自公開網路資料。文中引用的資料、圖片與圖表均標註出處，方便讀者查證與延伸閱讀。</span><span lang="en">Our history and educational content draws on publicly available online resources. We cite the sources of the information, images and charts we use so readers can verify the material and explore further.</span></div>
+</body></html>
