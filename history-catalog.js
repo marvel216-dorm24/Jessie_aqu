@@ -14,8 +14,18 @@
  function safeRead(key){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<7)).size:0}catch{return 0}}
  function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
  const two=n=>String(n).padStart(2,'0');
+ // The history pages rebuild their header on every language change. Add the
+ // cross-course link on each menu render, preserving existing active links.
+ function ensureCourseNav(en){
+   const nav=document.querySelector('header nav#nav');
+   if(!nav)return;
+   let link=nav.querySelector('a[href="appreciation.html"]');
+   if(!link){link=document.createElement('a');link.setAttribute('href','appreciation.html');nav.appendChild(link)}
+   link.textContent=en?'Art appreciation':'藝術鑑賞';
+ }
  function renderMenu(menu,active,lang){
    const en=lang==='en'||lang===1;
+   ensureCourseNav(en);
    const t=x=>x[en?1:0];
    const str=(zh,eng)=>en?eng:zh;
    menu.classList.add('unit-select');
@@ -38,6 +48,7 @@
  // Scope styling to the catalogue; no changes to the original lesson or its controls.
  const style=document.createElement('style');
  style.textContent=`
+header nav#nav{flex-wrap:wrap}@media(max-width:840px){header{flex-wrap:wrap}header nav#nav{gap:12px}}@media(max-width:600px){header nav#nav{gap:10px 15px;font-size:14px;justify-content:center}}
 .history-unit-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 4px}.history-next-unit{border:1px solid #cdd0be;border-radius:15px;padding:8px 14px;color:#254f40;font-weight:bold;background:#f5f1e6}.unit-select{position:relative;min-width:220px}.unit-select summary{list-style:none;border:1px solid #cdd0be;border-radius:14px;padding:9px 14px;cursor:pointer;background:#f5f1e6;font-size:14px;display:flex;justify-content:space-between;gap:20px}.unit-select summary::-webkit-details-marker{display:none}.unit-list{position:absolute;left:0;z-index:5;top:calc(100% + 8px);width:360px;max-width:89vw;background:#fcfaf3;border:1px solid #deded1;box-shadow:0 8px 24px #243f351c;border-radius:17px;padding:10px;max-height:65vh;overflow-y:auto}.head-row .unit-list{left:auto;right:0}.unit-list details{border-bottom:1px solid #e5dfcf}.unit-list details:last-child{border-bottom:0}.unit-list details summary{background:none;border:0;font-weight:bold;padding:10px 8px}.unit-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;gap:8px;font-size:14px;border-radius:10px;width:100%;text-align:left}.unit-item.live{background:#254f40;color:white;font-weight:bold}.unit-item.upcoming{color:#8a887b;cursor:default}.unit-item em{font-style:normal;font-size:11px;white-space:nowrap}.unit-item:not(.upcoming):hover{color:#a4512a}.unit-item.live:hover{color:#fff}@media(max-width:600px){.history-unit-controls{display:block}.history-next-unit{display:block;margin-top:8px;text-align:center;font-size:14px}.unit-select{min-width:0;width:100%}.unit-list{width:100%;max-width:none}.head-row .unit-list{right:0;left:0}}
  `;
  document.head.appendChild(style);
