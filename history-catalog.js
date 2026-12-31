@@ -5,7 +5,7 @@
  { title:['第一週｜起源與古典文明','Week 1 · Origins & classical civilizations'], units:[
   {name:['最初的痕跡','The Earliest Marks'],href:'history.html',readKey:'hibiRead'},
   {name:['文明的誕生','The Dawn of Civilization'],href:'history-unit-02.html',readKey:'hibiHistoryRead02'},
-  {name:['理想之美','Classical Beauty'],href:'history-unit-03.html',readKey:'hibiHistoryRead03'},{name:['帝國的藝術','Art of Empire'],href:'history-unit-04.html',readKey:'hibiHistoryRead04'},{name:['東方的藝術智慧','Eastern Art Traditions'],href:'history-unit-05.html',readKey:'hibiHistoryRead05'},{name:['神聖的光','Sacred Light']},{name:['通往天空的建築','Reaching for the Sky']}]},
+  {name:['理想之美','Classical Beauty'],href:'history-unit-03.html',readKey:'hibiHistoryRead03'},{name:['帝國的藝術','Art of Empire'],href:'history-unit-04.html',readKey:'hibiHistoryRead04'},{name:['東方的藝術智慧','Eastern Art Traditions'],href:'history-unit-05.html',readKey:'hibiHistoryRead05'},{name:['神聖的光','Sacred Light'],href:'history-unit-06.html',readKey:'hibiHistoryRead06'},{name:['通往天空的建築','Reaching for the Sky'],href:'history-unit-07.html',readKey:'hibiHistoryRead07'}]},
  {title:['第二週｜文藝復興至十九世紀','Week 2 · Renaissance to the 19th century'],units:[
   {name:['人的重新發現','Renaissance']},{name:['光影與戲劇','Baroque']},{name:['優雅與理性','Rococo & Neoclassicism']},{name:['情感與自然','Romanticism']},{name:['真實的日常','Realism']},{name:['捕捉光的瞬間','Impressionism']},{name:['超越眼睛所見','Post-Impressionism']}]},
  {title:['第三週｜現代與當代藝術','Week 3 · Modern & contemporary art'],units:[
@@ -68,3 +68,4 @@ header nav#nav{flex-wrap:wrap}@media(max-width:840px){header{flex-wrap:wrap}head
  document.addEventListener('click',e=>{document.querySelectorAll('.unit-select[open]').forEach(menu=>{if(!menu.contains(e.target))menu.open=false})});
  window.HistoryCatalog={groups,renderMenu,mountFirst,safeRead};
 })();
+
