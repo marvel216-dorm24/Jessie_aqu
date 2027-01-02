@@ -11,7 +11,7 @@
   {name:['文明的誕生','The Dawn of Civilization'],href:'history-unit-02.html',readKey:'hibiHistoryRead02'},
   {name:['理想之美','Classical Beauty'],href:'history-unit-03.html',readKey:'hibiHistoryRead03'},{name:['帝國的藝術','Art of Empire'],href:'history-unit-04.html',readKey:'hibiHistoryRead04'},{name:['東方的藝術智慧','Eastern Art Traditions'],href:'history-unit-05.html',readKey:'hibiHistoryRead05'},{name:['神聖的光','Sacred Light'],href:'history-unit-06.html',readKey:'hibiHistoryRead06'},{name:['通往天空的建築','Reaching for the Sky'],href:'history-unit-07.html',readKey:'hibiHistoryRead07'}]},
  {title:['第二週｜文藝復興至十九世紀','Week 2 · Renaissance to the 19th century'],units:[
-  {name:['人的重新發現','Renaissance'],href:'history-unit-08.html',readKey:'hibiHistoryRead08'},{name:['光影與戲劇','Baroque']},{name:['優雅與理性','Rococo & Neoclassicism']},{name:['情感與自然','Romanticism']},{name:['真實的日常','Realism']},{name:['捕捉光的瞬間','Impressionism']},{name:['超越眼睛所見','Post-Impressionism']}]},
+  {name:['人的重新發現','Renaissance'],href:'history-unit-08.html',readKey:'hibiHistoryRead08'},{name:['光影與戲劇','Baroque'],href:'history-unit-09.html',readKey:'hibiHistoryRead09'},{name:['優雅與理性','Rococo & Neoclassicism']},{name:['情感與自然','Romanticism']},{name:['真實的日常','Realism']},{name:['捕捉光的瞬間','Impressionism']},{name:['超越眼睛所見','Post-Impressionism']}]},
  {title:['第三週｜現代與當代藝術','Week 3 · Modern & contemporary art'],units:[
   {name:['色彩與情緒','Fauvism & Expressionism']},{name:['解構世界','Cubism']},{name:['無形的藝術','Abstract Art']},{name:['夢境與反叛','Dada & Surrealism']},{name:['自由與流行','Abstract Expressionism & Pop Art']},{name:['藝術走出畫框','Contemporary Art']},{name:['未來的藝術','Future of Art']}]}
  ];
