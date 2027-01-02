@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一筆日和 · 藝術史與旅行美學</title>
+<link rel="stylesheet" href="sources.css">
+<style>
+:root{--ink:#243f35;--green:#254f40;--muted:#56675b;--terracotta:#9e4f2d;--paper:#fcfaf3;--panel:#f2ebdd;--rule:#d8dacd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{width:min(1120px,92%);margin:auto;background:var(--paper);color:var(--ink);font:16px/1.7 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif}h1,h2,h3,.logo{font-family:Georgia,"PMingLiU","Noto Serif CJK TC",serif}a,button,select{font:inherit;color:inherit}a{color:var(--green)}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px}button{cursor:pointer;background:none;border:0}header{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--rule);padding:19px 0}.logo{font-weight:bold;text-decoration:none;font-size:25px;letter-spacing:1px;white-space:nowrap}.logo i{font-style:normal;color:#81a441}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 23px}nav a{text-decoration:none}nav a[aria-current=page]{font-weight:bold;border-bottom:2px solid var(--terracotta)}.switch{display:flex;white-space:nowrap;border-radius:22px;padding:3px;background:#eeebdf}.switch button{border-radius:20px;padding:5px 14px}.switch button[aria-pressed=true]{background:var(--green);color:white}
+.head{padding:33px 0 10px}.eyebrow{font:700 13px Georgia,serif;letter-spacing:1.7px;color:var(--terracotta);margin:0 0 8px}h1{margin:6px 0 9px;font-size:clamp(28px,4vw,42px);line-height:1.3}h2{font-size:clamp(22px,2.6vw,30px);line-height:1.4;margin:0 0 5px;overflow-wrap:anywhere}h3{font-size:18px;line-height:1.5;margin:17px 0 4px}p{margin:5px 0 11px}.sub{color:var(--muted);margin:0 0 10px}.controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);padding:16px 0 18px}.back,.unit-select-travel select{border:1px solid #cbd1c0;background:#eff0e8;border-radius:14px;padding:9px 13px;text-decoration:none;font-weight:700}.unit-select-travel{display:flex;align-items:center;gap:9px;color:var(--muted)}select{max-width:100%;cursor:pointer}.unit-select-travel select{background:var(--paper);color:var(--green)}.destination-list{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:22px}.destination-list a{font-size:14px;padding:7px 12px;border:1px solid #d3d6c7;border-radius:16px;text-decoration:none;background:#fcfaf3}.destination-list a:hover,.back:hover{background:#e2e8d9}
+.dest{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.07fr);gap:4%;align-items:start;border-top:1px solid var(--rule);padding:26px 0 30px;scroll-margin-top:14px}.dest figure{margin:0;background:var(--panel);padding:15px;border-radius:20px}.photo{display:block;position:relative;width:100%;padding:0;border-radius:12px;overflow:hidden}.photo img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;background:#e7dfd1}.zoom{position:absolute;bottom:8px;right:8px;border-radius:50%;display:grid;place-items:center;background:#fcfaf3f2;color:var(--green);width:31px;height:31px;font-size:21px;line-height:1}.caption{color:var(--muted);font-size:14px;margin:9px 0 8px}.credit{font-size:12px;overflow-wrap:anywhere;color:var(--muted);line-height:1.6}.credit a{color:var(--muted)}.place{color:var(--terracotta);font-size:14px;font-weight:600;margin:0 0 6px}.observe{padding:12px 14px;border-radius:14px;background:#edf0e7;margin:12px 0}.observe h3{margin:0 0 4px;color:var(--green)}.observe p{margin:0}.connect{border-left:3px solid #c9b395;padding-left:12px;margin:16px 0}.connect h3{margin:0}.links{display:flex;gap:8px 14px;flex-wrap:wrap;margin-top:12px}.links a{font-size:14px;font-weight:bold;text-underline-offset:3px}.foot{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-size:14px;line-height:1.75}.footnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:8px 0 20px}.footnav a{border:1px solid #cbd1c0;border-radius:15px;padding:8px 13px;text-decoration:none}.lightbox{border:0;border-radius:16px;background:#fcfaf3;max-width:min(1000px,94vw);max-height:94vh;width:100%;padding:15px;color:var(--ink)}.lightbox::backdrop{background:#202720c9}.lightbox img{max-width:100%;max-height:72vh;display:block;margin:auto;object-fit:contain}.lightbox header{padding:0 0 9px;border:0}.lightbox button{font-size:27px;line-height:1}.lightbox h3{margin:0}.lightbox p{font-size:13px;overflow-wrap:anywhere}.sources-note{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding:18px 0 26px;text-align:center}
+@media(max-width:770px){header{flex-wrap:wrap;padding:12px 0}nav{order:3;width:100%;gap:8px 14px;font-size:14px}.dest{grid-template-columns:1fr;gap:15px}.dest figure{max-width:100%}.head{padding-top:24px}.controls{gap:12px}.unit-select-travel{width:100%;align-items:start}.unit-select-travel select{flex:1;min-width:0}.photo img{max-height:66vh}}
+@media(max-width:420px){body{font-size:15px}.logo{font-size:21px}.switch button{padding:5px 10px}.dest figure{padding:10px}.unit-select-travel{display:block}.unit-select-travel select{width:100%;margin-top:5px}.controls .back{width:100%}.destination-list a{font-size:13px}.footnav a{width:100%}}
+@media print{header,.controls,.destination-list,.footnav,.lightbox,.zoom{display:none}.dest{display:block;break-inside:avoid}.dest img{max-height:240px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html"><i>✳</i> <span id="brand">一筆日和</span></a><nav id="nav" aria-label="網站導覽"></nav><div class="switch" role="group" aria-label="Language"><button id="zh">中文</button><button id="eng">English</button></div></header>
+<main>
+<section class="head"><p class="eyebrow">ART HISTORY · TRAVEL</p><h1 id="title">藝術史與旅行美學</h1><p class="sub" id="subtitle"></p><p id="intro"></p></section>
+<div class="controls"><a id="back" class="back"></a><label class="unit-select-travel"><span id="selector-label"></span><select id="selector"></select></label></div>
+<nav id="destination-list" class="destination-list" aria-label="景點"></nav>
+<section id="destinations" aria-label="旅行美學景點"></section>
+<div class="footnav" id="footnav"></div>
+<div class="foot" id="note"></div>
+<noscript>請啟用 JavaScript 以讀取各單元的旅行美學內容。 Please enable JavaScript to view the travel lessons.</noscript>
+</main>
+<dialog class="lightbox" id="lightbox"><header><h3 id="lightbox-title"></h3><button id="close" aria-label="Close">×</button></header><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
+<footer class="sources-note" id="sources-note"></footer>
+<script src="history-catalog.js?v=travel1"></script>
+<script src="history-travel-data.js?v=1"></script>
+<script src="history-travel.js?v=1"></script>
+</body></html>
