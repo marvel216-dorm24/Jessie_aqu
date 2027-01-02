@@ -10,3 +10,5 @@
 - 將照片存進 `history-travel-plates/`，以單元編號和字母命名，將相符的 author、source、license、licenseUrl、width、height 等資料填妥；檢查來源連結。
 - 在 `history-catalog.js` 當期單元設定 `travel:true`，共用元件自動在七項主題下方新增入口。連到 `history-travel.html?unit=NN`，使用既有雙語語言設定，不改動已讀資料。
 - 發布前驗收所有圖版、縮放、雙語、單元切換、返回課程及手機顯示。保留先前課程及進度。
+
+- 新增或修訂景點資料時，同步遞增旅行分頁中 `history-travel-data.js` 的版本參數，以免讀取瀏覽器快取。
